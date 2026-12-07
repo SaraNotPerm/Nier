@@ -145,12 +145,12 @@ local function LoadConfig()
 end
 
 local Icons = {}
-local NIER_ICON_URL = "https://github.com/PMLOLHUB/assets-library-/raw/refs/heads/main/Icon"
+local NIER_ICON_URL = "https://raw.githubusercontent.com/SaraNotPerm/Nier/main/Assets/Icon.lua"
 
 do
   local source = fetchFirst({
     NIER_ICON_URL,
-    "https://raw.githubusercontent.com/PMLOLHUB/assets-library-/refs/heads/main/Icon",
+    "https://github.com/SaraNotPerm/Nier/raw/refs/heads/main/Assets/Icon.lua",
   })
   if source then
     local compiler = getExecutorFunction("loadstring")
@@ -4262,12 +4262,12 @@ end
 return WindowElements
 end
 
-local NIER_SOUND_URL = "https://github.com/PMLOLHUB/assets-library-/raw/refs/heads/main/NierSound.lua"
+local NIER_SOUND_URL = "https://raw.githubusercontent.com/SaraNotPerm/Nier/main/Assets/Sound.lua"
 
 do
   local source = fetchFirst({
     NIER_SOUND_URL,
-    "https://raw.githubusercontent.com/PMLOLHUB/assets-library-/refs/heads/main/NierSound.lua",
+    "https://github.com/SaraNotPerm/Nier/raw/refs/heads/main/Assets/Sound.lua",
   })
   if source then
     local compiler = getExecutorFunction("loadstring")

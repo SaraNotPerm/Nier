@@ -115,14 +115,24 @@ local function LoadConfig()
 end
 
 local Icons = {}
-local NIER_ICON_URL = "https://github.com/PMLOLHUB/assets-library-/raw/refs/heads/main/Icon"
+local NIER_ICON_URLS = {
+    "https://raw.githubusercontent.com/SaraNotPerm/Nier/main/Assets/Icon.lua",
+    "https://github.com/SaraNotPerm/Nier/raw/refs/heads/main/Assets/Icon.lua",
+}
 
 do
-    local okSource, source = pcall(function()
-        return game:HttpGet(NIER_ICON_URL)
-    end)
+    local source
+    for _, url in ipairs(NIER_ICON_URLS) do
+        local okSource, res = pcall(function()
+            return game:HttpGet(url)
+        end)
+        if okSource and type(res) == "string" and res ~= "" then
+            source = res
+            break
+        end
+    end
 
-    if okSource and type(source) == "string" and source ~= "" then
+    if source then
         local compiler = getExecutorFunction("loadstring")
         if not compiler then
             local ok, value = pcall(function() return loadstring end)
@@ -3230,8 +3240,10 @@ if Config.ShowSettingsTab ~= false then
                 persistTheme()
             end)
 
-            SettingsTab:CreateSlider(T.SoundVolumeLabel, "lucide-volume-2", 0, 100, math.floor(Library.SoundVolume * 100 + 0.5), function(v)
-                Library:SetSoundVolume(v / 100)
+            SettingsTab:CreateSlider(T.SoundVolumeLabel, "lucide-volume-2", 0, 100, math.floor((Library.SoundVolume or 1) * 100 + 0.5), function(v)
+                if Library.SetSoundVolume then
+                    Library:SetSoundVolume(v / 100)
+                end
                 persistTheme()
 
                 volumeSaveToken += 1
@@ -3296,13 +3308,24 @@ end
 return WindowElements
 end
 
-local NIER_SOUND_URL = "https://github.com/PMLOLHUB/assets-library-/raw/refs/heads/main/NierSound.lua"
+local NIER_SOUND_URLS = {
+    "https://raw.githubusercontent.com/SaraNotPerm/Nier/main/Assets/Sound.lua",
+    "https://github.com/SaraNotPerm/Nier/raw/refs/heads/main/Assets/Sound.lua",
+}
 
 do
-    local okSource, source = pcall(function()
-        return game:HttpGet(NIER_SOUND_URL)
-    end)
-    if okSource and type(source) == "string" and source ~= "" then
+    local source
+    for _, url in ipairs(NIER_SOUND_URLS) do
+        local okSource, res = pcall(function()
+            return game:HttpGet(url)
+        end)
+        if okSource and type(res) == "string" and res ~= "" then
+            source = res
+            break
+        end
+    end
+
+    if source then
         local compiler = getExecutorFunction("loadstring")
         if not compiler then
             local ok, value = pcall(function() return loadstring end)
